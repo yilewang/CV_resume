@@ -4,6 +4,10 @@
 %% Use \cvonly{...} or \resumeonly{...} for variant-specific content.
 %% Compile cv.tex or resume.tex; this file contains section definitions only.
 
+%% GitHub snapshot, Nov 30, 2026. The .xpi release assets had 1,016,206 downloads.
+\newcommand{\GitHubStars}{3,670}
+\newcommand{\PluginDownloads}{1.01M+}
+
 %% ------------------------------------------------------------ header
 \newcommand{\HeaderSection}{%
   \header{Yile (Wayne) Wang}{%
@@ -18,14 +22,13 @@
 \newcommand{\SummarySection}{%
   \cvsection{Summary}
   \resumeonly{%
-  Computational neuroscientist who designs and ships AI agent systems.
-  Creator and maintainer of \link{https://github.com/yilewang/llm-for-zotero}{LLM-for-Zotero} (\textbf{3,400+ GitHub stars, 775K+ plugin downloads, 100+ releases}), a TypeScript research agent with an adaptive agent runtime, multi-provider model layer, context budgeting, and verified, undoable actions.
-  Research on brain-aligned deep networks (\venue{Communications Biology}) and on how representational drift shapes neural decoding (first-author ICLR 2027 submission).}
+  Computational neuroscience Ph.D. candidate focused on \textbf{adaptive models}---designing biological learning rules, continual learning mechanisms, and adaptive neural decoders---and \textbf{shipping production AI agent products}.
+  Creator and lead engineer of \link{https://github.com/yilewang/llm-for-zotero}{LLM-for-Zotero} (\textbf{\GitHubStars{} GitHub stars, \PluginDownloads{} downloads}), a TypeScript research agent with hybrid RAG/agentic search, context compaction, multi-provider LLM \& MCP integration, and verified, undoable tool execution.
+  First-author work on representational drift and online adaptive decoding (\venue{ICLR 2027} submission; \venue{bioRxiv} preprint), and co-author on brain-aligned vision models (\venue{Communications Biology}, 2026).}
   \cvonly{%
-  Ph.D. candidate in computational neuroscience at UT Dallas.
-  I study how neural representations drift over time and what that means for decoding, and how human neural data can shape artificial vision models.
-  Co-developed ReAlnet, an EEG-aligned vision model (\venue{Communications Biology}, 2026); first-author work on representational drift under review at ICLR 2027 and accepted at CCN 2026.
-  Creator of \link{https://github.com/yilewang/llm-for-zotero}{LLM-for-Zotero}, an open-source AI research agent with \textbf{3,400+ GitHub stars} and \textbf{775K+ plugin downloads}.}}
+  Ph.D. candidate in Computational Neuroscience at The University of Texas at Dallas studying \textbf{representational drift}, \textbf{biological learning rules}, \textbf{continual learning}, and \textbf{adaptive neural decoding}.
+  Develops biologically constrained models that adapt to non-stationary neural representations and validates them against longitudinal mouse sensory cortex recordings and human EEG, alongside collaborative work on brain-aligned vision models (\venue{Communications Biology}, 2026).
+  First-author work under review at \venue{ICLR 2027} and \venue{PLOS Computational Biology} (accepted at \venue{CCN 2026}); creator of \link{https://github.com/yilewang/llm-for-zotero}{LLM-for-Zotero} (\textbf{\GitHubStars{} GitHub stars, \PluginDownloads{} downloads}).}}
 
 %% ------------------------------------------------------------ education
 \newcommand{\EducationSection}{%
@@ -38,60 +41,68 @@
   \leftright{\indented{B.S., Psychology}}{Aug 2014 -- May 2018}}
 
 %% ------------------------------------------------------------ experience
+\newcommand{\ResumeEfficientCodingBullets}{%
+  \item \textbf{New theory of representational drift:} Proposed an \textbf{efficient-coding theory} of drift and built the model that demonstrates it.
+    A two-layer network with a local \textbf{uncertainty-gated Hebbian learning rule} learns an efficient population code and keeps it under noisy synaptic updates while single neurons continue to change, which explains how a stable code coexists with unstable neurons. \status{first-author manuscript under review at ICLR 2027}
+  \item \textbf{Theory tested in animal data:} Built a \textbf{data-analysis pipeline} for longitudinal two-photon calcium recordings to test the theory's central prediction.
+    The prediction held in both mouse \textbf{auditory and visual cortex}: population sensitivity (Fisher information) stayed stable across days while single-neuron tuning drifted.}
+\newcommand{\ResumeHumanDriftBullets}{%
+  \item \textbf{Learning model that compensates for drift:} Measured how image representations drift across sessions in longitudinal human EEG (\textbf{THINGS-EEG2}), then built an \textbf{online Hebbian learning model} that adapts to the drifting signal with no labels and no readout retraining---a candidate mechanism for how downstream circuits compensate for drift.
+    Decoding recovers \textbf{\textasciitilde{}5\texttimes{} faster} under the dimension-preserving drift observed in the human data. \link{https://doi.org/10.64898/2026.10.27.762314}{First-author bioRxiv preprint}}
 \newcommand{\ExperienceSection}{%
   \cvsection{Research \& Work Experience}
   \leftright{\textbf{Doctoral Researcher}, The University of Texas at Dallas}{Aug 2021 -- Present}
-  \subentry{Representational drift: biologically constrained neural network modeling (with Kaushik Lakshminarasimhan)}
+  \subentry{Representational drift, biological learning rules, and adaptive decoding (with Kaushik Lakshminarasimhan)}
   \begin{itemize}
-    \item Designed and trained neural networks to explain representational drift, translating biological constraints into model architecture, learning rules, and training strategies.
-    \item Adapted learning rules, model parameters, and training procedures to capture biological mechanisms while meeting modeling objectives.
-    \item Developed an efficient-coding account of representational drift; first-author paper under review at \textbf{ICLR 2027}.
-    \item Built a biologically plausible \textbf{downstream decoding model} that uses \textbf{online statistical learning} to compensate for representational drift. Validated the model on the longitudinal THINGS-EEG2 dataset; manuscript \textbf{under review}.
+    \ResumeEfficientCodingBullets
+    \ResumeHumanDriftBullets
   \end{itemize}
   \subentry{Brain-aligned vision models, ReAlnet (with Zitong Lu and Julie Golomb, Ohio State University)}
   \begin{itemize}
-    \item Co-designed a multi-layer image-to-brain encoding framework that jointly trains ImageNet-pretrained CORnet-S for object classification and EEG generation. Combined mean-squared-error (MSE) and contrastive losses for EEG generation, yielding \textbf{10 individualized models} aligned to each subject's EEG.
-    \item ReAlnets outperformed the \textbf{baseline model, CORnet-S}, in EEG representational similarity across all four visual layers (\textbf{up to 40\% relative improvement at peak}). Gains extended to unseen fMRI data and human behavioral benchmarks on Brain-Score.
-    \item Built the \textbf{PyTorch training and validation pipeline}, including Brain-Score behavioral evaluation and representational similarity analysis. Ran control experiments (\textbf{loss ablations, unpaired and scrambled EEG}) isolating the contribution of neural alignment.
-    \item Extended the framework to \textbf{ResNet-18}, achieving significant improvements in EEG representational similarity and demonstrating applicability beyond the original architecture.
+    \item Co-designed a multi-layer image-to-brain encoding framework jointly training ImageNet-pretrained \textbf{CORnet-S} (and extended to \textbf{ResNet-18}) for object classification and EEG generation using combined \textbf{MSE + contrastive alignment losses}, yielding \textbf{10 subject-aligned models}.
+    \item Outperformed baseline CORnet-S in EEG representational similarity across all four visual layers (\textbf{up to 40\% relative gain at peak}), with gains generalizing to unseen human fMRI and human behavioral alignment on \textbf{Brain-Score}.
+    \item Built the end-to-end \textbf{PyTorch} training, representational similarity analysis (RSA), and Brain-Score evaluation pipeline; ran control suites (\textbf{loss ablations, unpaired and scrambled EEG}) isolating the contribution of neural alignment.
   \end{itemize}
   \indented{\textbf{Publications:} \venue{Communications Biology} (2026; earlier version at an ICLR 2024 workshop) and \venue{Cognitive Neurodynamics} (2025).}\par
+  \resumeonly{\Needspace{7\baselineskip}}
   \subentry{Computational modeling and biomarker discovery in Alzheimer's disease}
   \begin{itemize}
-    \item Predicted conversion from mild cognitive impairment (MCI) to Alzheimer's disease \textbf{4 years before clinical diagnosis with 80\% specificity}. Used computational biomarkers from individualized brain-network models and multivariate discriminant analysis.
-    \item Built \textbf{individualized digital brain twins in The Virtual Brain}, using dynamical systems constrained by structural MRI and diffusion imaging. Applied mean-field modeling and criticality analysis to characterize collective brain dynamics in MCI and Alzheimer's disease.
-    \item Used \textbf{Python/pandas} to clean and integrate \textbf{high dimensional, multimodal data from hundreds of patients}, spanning MRI, cognitive assessments, and behavioral measures. Applied \textbf{multi-variant clustering analysis and dimensionality reduction} to develop candidate biomarkers for disease classification and progression prediction.
+    \item Built \textbf{individualized whole-brain dynamical models} in \textbf{The Virtual Brain (TVB)} using the \textbf{Reduced Hindmarsh--Rose model} constrained by patient structural MRI and diffusion imaging, applying mean-field and criticality analyses to extract mechanistic biomarkers of collective brain dynamics across MCI and Alzheimer's disease.
+    \item Curated and integrated \textbf{multimodal clinical data} (structural/diffusion MRI, cognitive assessments, behavioral measures, and dynamical model features) using \textbf{Discriminant Correspondence Analysis (DiCA)}, predicting MCI-to-Alzheimer's conversion \textbf{4 years before clinical diagnosis with 80\% specificity}.
   \end{itemize}
   \entrygap
   \resumeonly{\Needspace{6\baselineskip}}
   \leftright{\textbf{HPC Research Assistant (NSF-funded)}, Office of Information Technology, UT Dallas}{Aug 2023 -- May 2024}
   \begin{itemize}
-    \item Deployed a brain simulation platform on a shared server with a \textbf{PostgreSQL backend} for multi-user simulation and data management.
-    \item Built a \textbf{CUDA-enabled container} and integrated GPU-accelerated fiber-orientation estimation with \textbf{Slurm job scripts} into a validated UK Biobank MRI pipeline. Achieved \textbf{approximately 100\texttimes{} speedup} for fiber-orientation estimation compared with the CPU implementation.
+    \item Deployed \textbf{The Virtual Brain (TVB)} on a shared server with a \textbf{PostgreSQL} backend to support multi-user whole-brain simulations and centralized experiment and data management.
+    \item Packaged GPU-accelerated \textbf{FSL} fiber-orientation estimation in a \textbf{CUDA-enabled Apptainer container} and integrated it via \textbf{Slurm} job scripts into a validated \textbf{UK Biobank} diffusion MRI pipeline, achieving \textbf{\textasciitilde{}100\texttimes{} speedup} over CPU execution.
   \end{itemize}}
 
 %% ------------------------------------------------------------ publications
 \newcommand{\PublicationsSection}{%
   %% \cvonly{\item ...} entries are left out of the resume's selected list.
   \cvsection{\resumeonly{Selected Publications}\cvonly{Publications}}
-  143 citations (\link{https://scholar.google.com/citations?user=bgnVj8wAAAAJ}{Google Scholar}); research areas: \textbf{machine learning, representational drift, and whole-brain modeling}.
+  6 peer-reviewed journal articles. 150 citations (\link{https://scholar.google.com/citations?user=bgnVj8wAAAAJ}{Google Scholar}, Nov 2026). Research areas: \textbf{representational drift, biological learning rules, continual learning, adaptive neural decoding, and brain-aligned vision models}.
+  \par\addvspace{4pt}\textbf{Preprint}
+  \begin{itemize}
+    \item \me{Wang, Y.}, Lu, Z., \& Lakshminarasimhan, K. (2026). \link{https://doi.org/10.64898/2026.10.27.762314}{Coordinated drift of image representations in human EEG}. \venue{bioRxiv}. \status{submitted to PLOS Computational Biology}
+  \end{itemize}
   \par\addvspace{4pt}\textbf{Peer-reviewed journal articles}
   \begin{itemize}
-    \item \me{Wang, Y.}, Lu, Z., \& Lakshminarasimhan, K. (2026). Coordinated drift of image representations in human EEG. \status{under review}
     \item Lu, Z., \me{Wang, Y.}, \& Golomb, J. D. (2026). Achieving more human brain-like vision via human EEG representational alignment. \venue{Communications Biology}, 9, 463. \link{https://doi.org/10.1038/s42003-026-09685-w}{doi:10.1038/s42003-026-09685-w}
     \item Lu, Z., \& \me{Wang, Y.} (2025). Teaching CORnet human fMRI representations for enhanced model--brain alignment. \venue{Cognitive Neurodynamics}, 19(1), 61.
     \cvonly{%
     \item Li, Z., Huang, G., Li, Z., Li, S., \me{Wang, Y.}, Zhao, J., \ldots\ \& Zou, L. (2020). Chemosensory anhedonia in patients with schizophrenia and individuals with schizotypy: A questionnaire study. \venue{Frontiers in Psychiatry}, 11, 481.
-    \item Zhao, J., Gao, Z.*, Li, Y.*, \me{Wang, Y.*}, Zhang, X., \& Zou, L. (2019). The food neophobia scale (FNS): Exploration and confirmation of factor structure in a healthy Chinese sample. \venue{Food Quality and Preference}, 79, 103791.
+    \item Zhao, J., Gao, Z.*, Li, Y.*, \me{Wang, Y.*}, Zhang, X., \& Zou, L. (2020). The food neophobia scale (FNS): Exploration and confirmation of factor structure in a healthy Chinese sample. \venue{Food Quality and Preference}, 79, 103791.
     \item Zhao, J.*, \me{Wang, Y.*}, Ma, Q., Zhao, J., Zhang, X., \& Zou, L. (2019). The Chemosensory Pleasure Scale: A new assessment for measuring hedonic smell and taste capacities. \venue{Chemical Senses}, 44(7), 457--464.
     \item \me{Wang, Y.}, \& Zou, L. (2018). The neural mechanisms of social pain. \venue{Progress in Biochemistry and Biophysics}, 45(7), 714--722. [in Chinese]}
   \end{itemize}
   \cvonly{\par\addvspace{2pt}*Equal contribution.}
   \par\addvspace{4pt}\textbf{Conference papers and presentations}
   \begin{itemize}
-    \item \me{Wang, Y.}, \& Lakshminarasimhan, K. (2026). An efficient coding account of representational drift. \venue{International Conference on Learning Representations (ICLR 2027)}. \status{under review}
-    \item Hosseinpourkhoshkbari, R., Huang, W., \me{Wang, Y.}, Helabad, A., Chen, Z., \& Golden, R. (2026). Human-likeness is multi-dimensional: Evaluating LLM-generated virtual patients against simulated patient dialogue. \venue{Conference on Language Modeling (COLM 2026)}. \status{accepted}
-    \item \me{Wang, Y.}, \& Lakshminarasimhan, K. (2026). The geometry of drifting spatial representations. \venue{Cognitive Computational Neuroscience (CCN 2026)}. \status{accepted poster}
+    \item \me{Wang, Y.}, \& Lakshminarasimhan, K. (2026). An efficient coding account of representational drift. \status{under review}
+    \item Hosseinpourkhoshkbari, R., Huang, W.-C., \me{Wang, Y.}, Helabad, A. I., Chen, Z., \& Golden, R. M. (2026). \link{https://arxiv.org/abs/2611.09908}{Human-likeness is multi-dimensional: Evaluating LLM-generated virtual patients against simulated patient dialogue}. \venue{COLM 2026 Workshop on LLM/VLM Deployment Opportunities and Risks in Healthcare}.
+    \item \me{Wang, Y.}, \& Lakshminarasimhan, K. (2026). \link{https://openreview.net/forum?id=OOTX7JASWk}{The geometry of drifting spatial representations}. \venue{Cognitive Computational Neuroscience (CCN 2026)}. \status{accepted poster}
     \cvonly{%
     \item \me{Wang, Y.}, \& Lakshminarasimhan, K. (2026). When drift helps or hurts: Heterogenous effects of representational drift on decoding. \venue{Summit in BrainHealth, UT Dallas}.}
     \item Lu, Z., \me{Wang, Y.}, \& Golomb, J. D. (2024). ReAlnet: Achieving more human brain-like vision via human neural representational alignment. \venue{ICLR 2024 Workshop}. \status{accepted}
@@ -103,12 +114,12 @@
   \leftright{\textbf{LLM-for-Zotero}: Open-source AI research agent (\link{https://github.com/yilewang/llm-for-zotero}{GitHub})}{\textit{TypeScript, 2026 -- present}}
   \subentry{Creator, lead architect, and maintainer}
   \begin{itemize}
-    \item \textbf{Product ownership:} Created and shipped an AI research agent with \textbf{3,400+ GitHub stars and 775K+ plugin downloads}. Lead system architecture, implementation, \textbf{testing}, and ongoing maintenance.
-    \item \textbf{Agent architecture:} Designed an \textbf{adaptive agent loop} that coordinates planning, tool execution, and continuation based on observed progress. Built an \textbf{agent harness} for instruction assembly, tool access, and runtime guardrails, including context budgets, input validation, and repeated-failure detection.
-    \item \textbf{RAG and context engineering:} Combined \textbf{retrieval-augmented generation (RAG) and agentic search} for research across large document libraries. Optimized retrieval through library indexing, hybrid keyword and semantic ranking, and evidence caching. Designed automatic \textbf{context compaction} and source-coverage tracking to preserve reusable evidence across long research sessions.
-    \item \textbf{Execution reliability:} Designed \textbf{state machines and action contracts} with explicit \textbf{component ownership}. The Zotero host application controls permissions, execution, and verification of saved results. Implemented \textbf{asynchronous job orchestration for batch processing}, with persisted checkpoints, cancellation, and recovery from interrupted runs. Supported undo for saved library changes.
-    \item \textbf{Model and agent integration:} Integrated cloud and local models, the \textbf{Claude Agent SDK} through a companion bridge, and \textbf{Codex app-server}. Built a \textbf{Model Context Protocol (MCP) server} exposing Zotero tools to external agents. Optimized prompt caching through stable prompt prefixes and managed session reuse for continued conversations.
-    \item \textbf{Testing and delivery:} Built \textbf{workflow test suites and behavioral evaluation suites} covering tool selection, permission handling, evidence quality, and verification of saved data inside Zotero. Designed automated testing, build, and publishing workflows with \textbf{GitHub Actions}, supporting \textbf{100+ releases}.
+    \item \textbf{0-to-1 product ownership:} Built from scratch and maintain a production AI reading and research assistant for Zotero (\textbf{\GitHubStars{} GitHub stars, \PluginDownloads{} plugin downloads}), owning end-to-end product design, TypeScript architecture, release engineering, and user-driven iteration.
+    \item \textbf{Agent runtime \& guardrails:} Architected an \textbf{adaptive agent loop and runtime harness} coordinating multi-step planning, tool dispatch, and progress-based continuation, enforced with \textbf{context budgeting, input validation, and repeated-failure detection} to prevent runaway loops and malformed tool calls.
+    \item \textbf{Hybrid RAG \& context engineering:} Built a \textbf{hybrid lexical + semantic retrieval and agentic search} pipeline over personal paper libraries with indexing, evidence caching, \textbf{source-coverage tracking}, and \textbf{automatic context compaction}, keeping multi-turn literature synthesis grounded across long research sessions.
+    \item \textbf{Safe, fault-tolerant execution:} Engineered \textbf{state-machine execution and host-enforced action contracts} where Zotero controls permissions, post-write verification, and \textbf{undoable library mutations}; implemented \textbf{checkpointed asynchronous batch orchestration} with cancellation and recovery for interrupted bulk jobs.
+    \item \textbf{Platform integration \& inference efficiency:} Integrated cloud and local LLMs alongside external agent runtimes (\textbf{Claude Agent SDK} companion bridge, \textbf{Codex app-server}) and built a \textbf{Model Context Protocol (MCP) server} exposing Zotero tools to external agents; reduced redundant inference overhead via \textbf{prefix-stable prompt caching} and session reuse.
+    \item \textbf{Behavioral evals \& CI/CD:} Built \textbf{workflow test suites and behavioral evaluation suites} verifying tool selection, permission enforcement, evidence grounding, and saved Zotero state, backed by \textbf{GitHub Actions} CI/CD for automated testing, packaging, and release publishing.
   \end{itemize}
   \cvonly{\entrygap
   \leftright{\textbf{Dynamical Network Analysis \& Statistical Toolbox} (\link{https://github.com/yilewang/dynamics_net_sys_class/tree/main}{GitHub})}{\textit{Python}}
@@ -126,11 +137,10 @@
 %% ------------------------------------------------------------ skills
 \newcommand{\SkillsSection}{%
   \cvsection{Skills}
-  \textbf{Programming \& data:} Python, pandas, TypeScript, R, MATLAB, Bash\par
-  \textbf{AI agents \& retrieval:} Adaptive agent loops, agent harnesses, retrieval-augmented generation (RAG), agentic search, context compaction, prompt caching\par
-  \textbf{Software architecture \& integration:} State machines, asynchronous workflows, action contracts, recovery mechanisms, Model Context Protocol (MCP), Claude Agent SDK, Codex app-server\par
-  \textbf{Machine learning \& statistics:} PyTorch, convolutional neural networks, contrastive learning, dimensionality reduction, discriminant analysis, cross-validation\par
-  \textbf{Computational modeling:} Dynamical network simulation, biologically constrained neural networks, mean-field modeling, criticality analysis, information theory, Markov chain Monte Carlo (MCMC)\par
-  \textbf{Testing \& evaluation:} Test-driven development (TDD), workflow test suites, regression testing\par
-  \textbf{Infrastructure:} SQLite, PostgreSQL, Docker, CUDA, Slurm, high-performance computing, Git, GitHub Actions, AWS, Google Cloud\par
-  \cvonly{\textbf{Neuroscience methods:} EEG/fMRI decoding, representational similarity analysis, representational drift analysis, structural MRI/DTI, individualized brain-network simulation, Brain-Score\par}}
+  \textbf{Programming \& data:} Python, TypeScript, R, MATLAB, Bash, pandas\par
+  \textbf{AI agents \& retrieval:} Adaptive agent loops, agent harnesses, hybrid RAG, agentic search, context compaction, prompt caching, behavioral evaluations\par
+  \textbf{Software architecture \& integration:} State machines, asynchronous job orchestration, checkpointing \& crash recovery, action contracts, Model Context Protocol (MCP), Claude Agent SDK, Codex app-server\par
+  \textbf{Machine learning \& statistics:} PyTorch, continual learning, contrastive learning, CNNs, dimensionality reduction, Discriminant Correspondence Analysis (DiCA), cross-validation\par
+  \textbf{Computational modeling:} Biological/Hebbian learning rules, adaptive neural decoding, efficient coding, dynamical network simulation, mean-field \& criticality analysis, information theory, MCMC\par
+  \textbf{Testing \& infrastructure:} TDD, workflow \& regression testing, GitHub Actions, SQLite, PostgreSQL, Docker, Apptainer, CUDA, Slurm, HPC, Git, AWS, Google Cloud\par
+  \cvonly{\textbf{Neuroscience methods:} EEG/fMRI decoding, representational similarity analysis (RSA), representational drift analysis, structural/diffusion MRI, The Virtual Brain (TVB), Brain-Score\par}}

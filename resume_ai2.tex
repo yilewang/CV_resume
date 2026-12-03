@@ -1,0 +1,21 @@
+% !TEX program = xelatex
+%% Ai2 application: use the shared résumé layout and put research before software.
+\documentclass[resume]{resume}
+\input{content}
+
+\renewcommand{\SummarySection}{%
+  \cvsection{Summary}
+  Computational neuroscience Ph.D. candidate focused on \textbf{adaptive models}---designing biological learning rules, continual learning mechanisms, and adaptive neural decoders---and \textbf{shipping production AI agent products}.
+  First-author research on representational drift and online adaptive decoding in mouse sensory cortex and longitudinal human EEG (\venue{ICLR 2027} submission; \link{https://doi.org/10.64898/2026.10.27.762314}{bioRxiv preprint}), plus co-authored work on brain-aligned vision models (\venue{Communications Biology}, 2026).
+  Creator and lead engineer of \link{https://github.com/yilewang/llm-for-zotero}{LLM-for-Zotero} (\textbf{\GitHubStars{} GitHub stars, \PluginDownloads{} downloads}), a TypeScript AI research agent with hybrid RAG/agentic search, context compaction, multi-provider LLM \& MCP integration, and verified, undoable tool execution.}
+
+\begin{document}
+  \HeaderSection
+  \SummarySection
+  \EducationSection
+  \ExperienceSection
+  \ProjectsSection
+  \SkillsSection
+  \PublicationsSection
+  \HonorsSection
+\end{document}
